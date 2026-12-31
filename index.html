@@ -59,6 +59,7 @@ const reveal = document.getElementById("reveal");
 const answer = document.getElementById("answer");
 const params = new URLSearchParams(location.search);
 const videoId = params.get("v");
+const tabs = new BroadcastChannel("blindyear");
 let player;
 
 function show(name, label) {
@@ -95,12 +96,19 @@ window.onYouTubeIframeAPIReady = () => {
         toggle.setAttribute("aria-label", "Lecture");
       },
       onStateChange: ({ data }) => {
-        if (data === YT.PlayerState.PLAYING) show("pause", "Pause");
-        else show("play", "Lecture");
+        if (data === YT.PlayerState.PLAYING) {
+          show("pause", "Pause");
+          tabs.postMessage("playing");
+        } else show("play", "Lecture");
       },
       onError: ({ data }) => fail(`Vidéo illisible (erreur YouTube ${data})`),
     },
   });
+};
+
+// Une chanson qui démarre met en pause celles des autres onglets.
+tabs.onmessage = () => {
+  if (player?.getPlayerState?.() === YT.PlayerState.PLAYING) player.pauseVideo();
 };
 
 toggle.addEventListener("click", () => {

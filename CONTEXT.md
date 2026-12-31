@@ -16,6 +16,7 @@ Blind test à la Hitster pour l'EVG d'un ami. On scanne un QR code, la page joue
 - **C'est lui qui choisit les titres.** « Mets X », ou « ok pour X » en réponse à « laquelle je mets ? », vaut accord : chercher l'ID, tester, ajouter. Sinon, ne rien écrire dans le CSV.
 - **Quand il cherche des idées**, suggérer seulement titre, artiste et année, sans chercher d'ID. Donner 20 idées par année à combler, en sections : rock et metal, films et jeux vidéo, français, divers.
 - **Goûts :** rock et metal, plus des tubes de tous styles. Connu en France, mais pas le choix le plus évident. Peu de rap.
+- **Titre pas chanté de façon évidente :** éviter les chansons dont le refrain ou les premiers mots donnent le titre, le défi devient trop simple. Préférer les instrumentaux et les titres absents des paroles ou à peine audibles.
 - **Films et jeux vidéo :** seulement des classiques grand public. Pas d'animés, de *League of Legends* ni de chansons de niche d'internet : il ne les connaît pas. *Diggy Diggy Hole* a été écartée pour la même raison.
 - **Année = première sortie** de cette version (première représentation pour le classique). YouTube affiche souvent l'année d'une réédition : vérifier sur une autre source.
 - **Noter les règles et décisions ici**, pas dans la mémoire de Claude : une autre IA peut reprendre le projet.
@@ -29,7 +30,13 @@ Blind test à la Hitster pour l'EVG d'un ami. On scanne un QR code, la page joue
 
 Si YouTube affiche un CAPTCHA, espacer les requêtes, ne pas le contourner.
 
-## Le « live claude »
+## Les trois façons de jouer
+
+- **EVG :** les QR codes de `titres.csv`, scannés avec un téléphone.
+- **PC only :** le « live claude ». Claude donne les liens, et tout se passe sur le PC : on clique, on écoute, on révèle. Ni QR code ni téléphone.
+- **Tel only (idée, pas commencé) :** sans Claude pendant la partie. Le PC prépare une grande réserve, publiée encodée dans `reserve.json` sur GitHub Pages. La page, ouverte avec `?direct`, tire une chanson au hasard, propose un bouton « Suivante » et retient les chansons jouées dans le `localStorage`.
+
+## Le « live claude » (PC only)
 
 C'est le nom que l'utilisateur donne au jeu en direct avec Claude, un mode à part pour tester le concept sans attendre les 100 titres ni les QR codes. On colle `prompt-direct.md` dans une session neuve, on écrit « go » ou « suivant », et l'agent répond par un lien, sans rien d'autre.
 
@@ -37,7 +44,8 @@ C'est le nom que l'utilisateur donne au jeu en direct avec Claude, un mode à pa
 - **Titres exclus :** le script lit `titres.csv` sur GitHub, pour ne pas jouer un titre de l'EVG. Il faut donc pousser le CSV après chaque changement.
 - **Styles :** rock, hard rock, chanson française, electro, pop, geek, titres drôles, un peu de rap. Pas de classique.
 - **Il faut** un agent qui lance des scripts, utilise des sous-agents et accède à YouTube.
-- **Sur téléphone :** le plus sûr est de piloter à distance une session ouverte sur un PC. L'appli Claude seule ou une session cloud n'ont pas été testées, et YouTube y est peut-être bloqué. Solution de repli : préparer une grande réserve à l'avance, où l'agent n'aurait qu'à piocher.
+- **Onglets :** chaque lien peut ouvrir un nouvel onglet. Une chanson qui démarre met en pause celles des autres onglets du même navigateur.
+- **Écran visible par tous :** ne pas ouvrir le détail des sous-agents pendant la partie, les titres y apparaissent.
 - **Testé :** le script, et un sous-agent qui a préparé 4 chansons. **Pas testé :** une partie complète. Un premier essai est prévu le soir du 31 décembre 2026 ; demander à l'utilisateur ce qui était trop facile ou trop dur.
 
 ## Où on en est (31 décembre 2026)
