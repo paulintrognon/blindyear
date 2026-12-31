@@ -95,9 +95,8 @@ DOSSIER = os.environ.get("BLINDYEAR_DIR", os.path.dirname(os.path.abspath(__file
 RESERVE = os.path.join(DOSSIER, "reserve.json")
 STYLES = {"rock", "metal", "francais", "drole", "electro", "pop", "rap", "geek"}
 
-# Chansons déjà choisies, à ne pas jouer : le fichier local d'abord, sinon celui du repo.
-CSV_LOCAL = os.path.expanduser("~/perso/blindyear/titres.csv")
-CSV_GITHUB = "https://raw.githubusercontent.com/paulintrognon/blindyear/main/titres.csv"
+# Chansons déjà choisies, à ne pas jouer.
+CSV_EXCLUS = "https://raw.githubusercontent.com/paulintrognon/blindyear/main/titres.csv"
 
 
 def cle(texte):
@@ -113,13 +112,9 @@ def lire_url(url):
 
 def exclus():
     try:
-        with open(CSV_LOCAL, encoding="utf-8", newline="") as f:
-            texte = f.read()
-    except FileNotFoundError:
-        try:
-            texte = lire_url(CSV_GITHUB)
-        except (urllib.error.URLError, TimeoutError) as erreur:
-            sys.exit(f"ERREUR : titres.csv introuvable, ni en local ni sur GitHub ({erreur})")
+        texte = lire_url(CSV_EXCLUS)
+    except (urllib.error.URLError, TimeoutError) as erreur:
+        sys.exit(f"ERREUR : liste des chansons exclues illisible ({erreur})")
     return list(csv.DictReader(texte.splitlines()))
 
 
