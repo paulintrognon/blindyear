@@ -14,7 +14,7 @@ Blind test à la Hitster pour l'EVG d'un ami. On scanne un QR code, la page joue
 ## Règles de travail avec l'utilisateur
 
 - **C'est lui qui choisit les titres.** « Mets X », ou « ok pour X » en réponse à « laquelle je mets ? », vaut accord : chercher l'ID, tester, ajouter. Sinon, ne rien écrire dans le CSV.
-- **Quand il cherche des idées**, suggérer seulement titre, artiste et année, sans chercher d'ID. Donner 20 idées par année à combler, en sections : rock et metal, films et jeux vidéo, français, divers.
+- **Quand il cherche des idées**, suggérer seulement titre, artiste et année, sans chercher d'ID. Donner toujours 20 idées par année à combler, quitte à chercher plus longtemps, en sections : rock et metal, films et jeux vidéo, français, divers.
 - **Goûts :** rock et metal, plus des tubes de tous styles. Connu en France, mais pas le choix le plus évident. Peu de rap.
 - **Titre pas chanté de façon évidente :** éviter les chansons dont le refrain ou les premiers mots donnent le titre, le défi devient trop simple. Préférer les instrumentaux et les titres absents des paroles ou à peine audibles.
 - **Films et jeux vidéo :** seulement des classiques grand public. Pas d'animés, de *League of Legends* ni de chansons de niche d'internet : il ne les connaît pas. *Diggy Diggy Hole* a été écartée pour la même raison.
@@ -50,19 +50,20 @@ C'est le nom que l'utilisateur donne au jeu en direct avec Claude, un mode à pa
 
 ## Où on en est (31 décembre 2026)
 
-- 41 titres. Les années 2010 ont un titre par année.
+- 42 titres. Les années 2010 ont un titre par année.
 - Années encore vides :
   - 60s : toutes sauf 1962
-  - 70s : toutes sauf 1971, 1977 et 1978
+  - 70s : toutes sauf 1977 et 1978
   - 80s : toutes sauf 1981, 1984 et 1986
-  - 90s : 1991, 1994, 1995, 1996, 1997
-  - 2000s : 2002, 2005, 2008, 2009
+  - 90s : 1994, 1995, 1996, 1997
+  - 2000s : 2005, 2008, 2009
   - 2020s : 2020, 2022, 2023, en pause à sa demande
-- En cours : finir les années 2000, puis les années 60. 20 idées ont été proposées pour 2002, il doit choisir.
+- En cours : finir les années 2000, puis les années 60. Des idées ont été proposées pour 2005, il doit choisir.
 
 **À trancher par l'utilisateur**
 
 - Pokémon : garder « Jean-Marc Anthony Kabeya » comme artiste affiché, ou mettre « Générique TV » ?
+- Écartée car trop simple : *Stairway to Heaven*.
 - Titres retenus un temps, jamais ajoutés : *Boléro*, *O Fortuna*, *Valse de Mascarade*, *La Danse du sabre*, *Hoe-Down*.
 
 **À savoir**
