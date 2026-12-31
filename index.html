@@ -24,6 +24,8 @@
   #hide:focus-visible { outline: 2px solid; outline-offset: 4px; }
   [hidden] { display: none; }
   svg { width: 128px; height: 128px; fill: currentColor; }
+  .loading { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   @media (max-height: 400px) {
     svg { width: 64px; height: 64px; }
     #reveal, #answer { bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 16px; }
@@ -51,6 +53,7 @@ const HOLD_MS = 1000;
 const ICONS = {
   play: "M8 5v14l11-7z",
   pause: "M6 5h4v14H6zM14 5h4v14h-4z",
+  loading: "M12 4v2a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z",
   error: "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z",
 };
 const toggle = document.getElementById("toggle");
@@ -63,9 +66,12 @@ const videoId = params.get("v");
 const start = Number(/^(\d+)s?$/.exec(params.get("t") ?? "")?.[1] ?? 0);
 const tabs = new BroadcastChannel("blindyear");
 let player;
+// Vrai entre la demande de lecture et la pause : une attente est alors un chargement.
+let wantsPlay = false;
 
 function show(name, label) {
   icon.setAttribute("d", ICONS[name]);
+  icon.ownerSVGElement.classList.toggle("loading", name === "loading");
   toggle.setAttribute("aria-label", label);
 }
 
@@ -98,10 +104,16 @@ window.onYouTubeIframeAPIReady = () => {
         toggle.setAttribute("aria-label", "Lecture");
       },
       onStateChange: ({ data }) => {
-        if (data === YT.PlayerState.PLAYING) {
+        const { PLAYING, PAUSED, ENDED } = YT.PlayerState;
+        if (data === PLAYING) {
+          wantsPlay = true;
           show("pause", "Pause");
           tabs.postMessage("playing");
-        } else show("play", "Lecture");
+          return;
+        }
+        if (data === PAUSED || data === ENDED) wantsPlay = false;
+        if (wantsPlay) show("loading", "Chargement");
+        else show("play", "Lecture");
       },
       onError: ({ data }) => fail(`Vidéo illisible (erreur YouTube ${data})`),
     },
@@ -118,6 +130,8 @@ toggle.addEventListener("click", () => {
   if (state === YT.PlayerState.PLAYING) return player.pauseVideo();
   // Après la fin, playVideo() seul repartirait de 0.
   if (state === YT.PlayerState.ENDED) player.seekTo(start, true);
+  wantsPlay = true;
+  show("loading", "Chargement");
   player.playVideo();
 });
 
