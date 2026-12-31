@@ -68,6 +68,8 @@ const tabs = new BroadcastChannel("blindyear");
 let player;
 // Vrai entre la demande de lecture et la pause : une attente est alors un chargement.
 let wantsPlay = false;
+// YouTube peut reprendre là où la vidéo avait été laissée : la première lecture est replacée à start.
+let started = false;
 
 function show(name, label) {
   icon.setAttribute("d", ICONS[name]);
@@ -109,6 +111,8 @@ window.onYouTubeIframeAPIReady = () => {
           wantsPlay = true;
           show("pause", "Pause");
           tabs.postMessage("playing");
+          if (!started && Math.abs(player.getCurrentTime() - start) > 1) player.seekTo(start, true);
+          started = true;
           return;
         }
         if (data === PAUSED || data === ENDED) wantsPlay = false;
@@ -129,7 +133,7 @@ toggle.addEventListener("click", () => {
   const state = player.getPlayerState();
   if (state === YT.PlayerState.PLAYING) return player.pauseVideo();
   // Après la fin, playVideo() seul repartirait de 0.
-  if (state === YT.PlayerState.ENDED) player.seekTo(start, true);
+  if (!started || state === YT.PlayerState.ENDED) player.seekTo(start, true);
   wantsPlay = true;
   show("loading", "Chargement");
   player.playVideo();
