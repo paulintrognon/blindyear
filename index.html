@@ -20,12 +20,16 @@
   #answer { box-sizing: border-box; width: 100%; padding: 0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left)); outline: 0; text-align: center; overflow-wrap: anywhere; pointer-events: none; }
   #answer p { margin: 0; }
   #title { font-size: 24px; font-weight: bold; }
+  #hide { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1px solid #555; border-radius: 999px; background: #000; color: #bbb; font: inherit; font-size: 14px; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #hide:focus-visible { outline: 2px solid; outline-offset: 4px; }
   [hidden] { display: none; }
   svg { width: 128px; height: 128px; fill: currentColor; }
   @media (max-height: 400px) {
     svg { width: 64px; height: 64px; }
     #reveal, #answer { bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 16px; }
     #title { font-size: 18px; }
+    #answer { padding: 0 calc(100px + env(safe-area-inset-right)) 0 calc(100px + env(safe-area-inset-left)); }
+    #hide { position: absolute; bottom: 0; right: calc(16px + env(safe-area-inset-right)); margin: 0; }
   }
 </style>
 </head>
@@ -39,10 +43,11 @@
     <p id="title"></p>
     <p id="artist"></p>
     <p id="year"></p>
+    <button id="hide">Cacher</button>
   </div>
 
 <script>
-const HOLD_MS = 1250;
+const HOLD_MS = 1000;
 const ICONS = {
   play: "M8 5v14l11-7z",
   pause: "M6 5h4v14H6zM14 5h4v14h-4z",
@@ -152,6 +157,11 @@ if (fields) {
   // Un clic sans pointeur (detail 0) vient d'un lecteur d'écran, qui ne peut pas maintenir l'appui.
   reveal.addEventListener("click", (e) => {
     if (e.detail === 0) showAnswer();
+  });
+  document.getElementById("hide").addEventListener("click", () => {
+    answer.hidden = true;
+    reveal.hidden = false;
+    reveal.focus();
   });
   reveal.hidden = false;
 }
