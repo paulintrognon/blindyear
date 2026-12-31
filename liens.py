@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Remplit la colonne url d'un CSV à partir de id_youtube, titre, artiste et annee.
 
+La colonne facultative debut donne la seconde où la vidéo commence.
+
 Usage : python3 liens.py titres.csv
 """
 import base64
 import csv
 import os
+import re
 import sys
 
 BASE_URL = "https://paulintrognon.github.io/blindyear/"
@@ -15,7 +18,8 @@ REQUIRED = ("id_youtube", "titre", "artiste", "annee")
 def link(row):
     answer = "\n".join((row["titre"], row["artiste"], row["annee"]))
     d = base64.urlsafe_b64encode(answer.encode()).decode().rstrip("=")
-    return f"{BASE_URL}?v={row['id_youtube']}&d={d}"
+    t = f"&t={row['debut']}" if row.get("debut") else ""
+    return f"{BASE_URL}?v={row['id_youtube']}{t}&d={d}"
 
 
 if len(sys.argv) != 2:
@@ -34,6 +38,8 @@ with open(path, encoding="utf-8", newline="") as f:
             sys.exit(f"Ligne {reader.line_num} : nombre de colonnes incorrect (virgule sans guillemets ?)")
         if not all(row[name] for name in REQUIRED):
             sys.exit(f"Ligne {reader.line_num} : champ obligatoire vide")
+        if row.get("debut") and not re.fullmatch("[0-9]+", row["debut"]):
+            sys.exit(f"Ligne {reader.line_num} : debut doit être un nombre entier de secondes")
         row["url"] = link(row)
         rows.append(row)
 

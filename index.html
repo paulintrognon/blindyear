@@ -59,6 +59,8 @@ const reveal = document.getElementById("reveal");
 const answer = document.getElementById("answer");
 const params = new URLSearchParams(location.search);
 const videoId = params.get("v");
+// t = seconde de départ : "22" ou "22s"
+const start = Number(/^(\d+)s?$/.exec(params.get("t") ?? "")?.[1] ?? 0);
 const tabs = new BroadcastChannel("blindyear");
 let player;
 
@@ -88,7 +90,7 @@ function decodeAnswer(d) {
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("player", {
     videoId,
-    playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
+    playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, start },
     events: {
       onReady: () => {
         player.getIframe().tabIndex = -1;
@@ -112,8 +114,11 @@ tabs.onmessage = () => {
 };
 
 toggle.addEventListener("click", () => {
-  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-  else player.playVideo();
+  const state = player.getPlayerState();
+  if (state === YT.PlayerState.PLAYING) return player.pauseVideo();
+  // Après la fin, playVideo() seul repartirait de 0.
+  if (state === YT.PlayerState.ENDED) player.seekTo(start, true);
+  player.playVideo();
 });
 
 const fields = params.has("d") ? decodeAnswer(params.get("d")) : null;

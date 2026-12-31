@@ -9,6 +9,7 @@ Un blind test musical : la page joue une vidéo YouTube sans montrer l'image, et
 | Paramètre | Obligatoire | Contenu |
 | --- | --- | --- |
 | `v` | oui | ID de la vidéo YouTube (11 caractères) |
+| `t` | non | Seconde où la vidéo commence, par exemple `22` ou `22s` (0 par défaut) |
 | `d` | non | Réponse encodée. Affiche un bouton à maintenir 1 seconde pour révéler la réponse, puis un bouton pour la cacher |
 
 Exemple :
@@ -39,3 +40,5 @@ L'encodage évite de lire la réponse par accident, il ne la protège pas.
 ```bash
 python3 liens.py titres.csv
 ```
+
+Une colonne facultative `debut` donne la seconde où la vidéo commence : elle devient `t` dans le lien.
