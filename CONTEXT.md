@@ -14,7 +14,8 @@ Blind test à la Hitster pour l'EVG d'un ami. On scanne un QR code, la page joue
 ## Règles de travail avec l'utilisateur
 
 - **C'est lui qui choisit les titres.** « Mets X », ou « ok pour X » en réponse à « laquelle je mets ? », vaut accord : chercher l'ID, tester, ajouter. Sinon, ne rien écrire dans le CSV.
-- **Quand il cherche des idées**, suggérer seulement titre, artiste et année, sans chercher d'ID. Donner toujours 20 idées par année à combler, quitte à chercher plus longtemps, en sections : rock et metal, films et jeux vidéo, français, divers.
+- **Quand il cherche des idées**, proposer 20 titres à la fois, de styles et d'années variés, sans s'enfermer dans des artistes précis ni dans une année. Il en retient certains, puis on propose 20 nouveaux titres, et ainsi de suite. Donner seulement titre, artiste et année, sans chercher d'ID. Ne pas reproposer un titre déjà proposé.
+- **Équilibre par décennie, pas un titre par an.** On ne cherche par année qu'à la fin, pour combler les trous. Objectif indicatif pour 100 titres : avant 1950 : 5, 50s : 4, 60s : 10, 70s : 14, 80s : 18, 90s : 18, 2000s : 14, 2010s : 10, 2020s : 7.
 - **Goûts :** rock et metal, plus des tubes de tous styles. Connu en France, mais pas le choix le plus évident. Peu de rap.
 - **Titre pas chanté de façon évidente :** éviter les chansons dont le refrain ou les premiers mots donnent le titre, le défi devient trop simple. Préférer les instrumentaux et les titres absents des paroles ou à peine audibles.
 - **Films et jeux vidéo :** seulement des classiques grand public. Pas d'animés, de *League of Legends* ni de chansons de niche d'internet : il ne les connaît pas. *Diggy Diggy Hole* a été écartée pour la même raison.
@@ -58,7 +59,7 @@ C'est le nom que l'utilisateur donne au jeu en direct avec Claude, un mode à pa
   - 90s : 1994, 1995, 1996, 1997
   - 2000s : 2005, 2008, 2009
   - 2020s : 2020, 2022, 2023, en pause à sa demande
-- En cours : finir les années 2000, puis les années 60. Des idées ont été proposées pour 2005, il doit choisir.
+- En cours : lots de 20 propositions, en priorité pour les années 60, 70, 80 et 90, les plus loin de l'objectif.
 
 **À trancher par l'utilisateur**
 
