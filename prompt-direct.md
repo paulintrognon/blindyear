@@ -56,7 +56,12 @@ Copie ce brief en entier, en remplaçant les parties entre crochets.
 >
 > **Pour chaque chanson**
 > 1. Cherche sur le web 2 ou 3 ID YouTube (11 caractères) de l'enregistrement studio d'origine. Préfère l'audio officiel des chaînes « Artiste - Topic », puis la chaîne officielle de l'artiste. Pas de live, reprise, remix, karaoké ou version accélérée. Ne donne jamais un ID de mémoire : tu dois l'avoir vu dans un résultat.
-> 2. Vérifie-les : `python3 /tmp/blindyear-direct/partie.py verifier ID1 ID2 ID3`. Garde ceux marqués OK dont le titre, la chaîne et la durée correspondent. Beaucoup de vidéos sont BLOQUE : c'est normal, essaie-en d'autres.
+> 2. Trouve la durée d'origine, single ou album, sur une source autre que YouTube (Wikipédia, MusicBrainz, Discogs). Puis lance `python3 /tmp/blindyear-direct/partie.py verifier ID1 ID2 ID3`, qui affiche aussi la description de la vidéo, avec l'album et les crédits. Garde un ID seulement si :
+>    - il est marqué OK, et son titre et sa chaîne correspondent ;
+>    - sa durée est à 10 secondes près celle du single ou de l'album ;
+>    - rien dans le titre, l'album ou la description n'indique un remix, un live, une reprise ou un réenregistrement. Un remaster ou une compilation convient si c'est l'enregistrement d'origine.
+>
+>    Un titre sans « remix » et une chaîne « Topic » ne prouvent rien. Au moindre doute, prends un autre ID ou change de chanson. Beaucoup de vidéos sont BLOQUE : c'est normal, essaie-en d'autres.
 > 3. Vérifie l'année sur une source fiable, comme Wikipédia. C'est l'année de la **première sortie** de cette version, single ou album. YouTube affiche souvent l'année d'une réédition : ne t'y fie pas. Si les sources ne s'accordent pas sur l'année, change de chanson.
 > 4. Ajoute-la :
 >    ```
@@ -128,6 +133,16 @@ def etat(video):
     return ("OK" if statut[1] == "OK" else "BLOQUE"), duree
 
 
+def description(video):
+    """Début de la description YouTube : titre complet, album et crédits pour les chaînes « Topic »."""
+    try:
+        page = lire_url(f"https://www.youtube.com/watch?v={video}")
+    except (urllib.error.URLError, TimeoutError):
+        return "?"
+    texte = re.search(r'"shortDescription":("(?:[^"\\]|\\.)*")', page)
+    return " / ".join(json.loads(texte[1]).split("\n"))[:600] if texte else "?"
+
+
 def verifier(videos):
     for video in videos:
         if not re.fullmatch(r"[\w-]{11}", video, re.ASCII):
@@ -140,6 +155,7 @@ def verifier(videos):
         except (urllib.error.URLError, TimeoutError, ValueError):
             infos = {}
         print(video, resultat, duree, infos.get("title", "?"), infos.get("author_name", "?"), sep=" | ")
+        print("  Description :", description(video))
 
 
 def lien(chanson):
