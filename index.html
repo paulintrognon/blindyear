@@ -13,8 +13,9 @@
   #toggle:disabled { color: #555; cursor: default; }
   #toggle:focus-visible svg { outline: 2px solid; outline-offset: 16px; border-radius: 8px; }
   #reveal, #answer { position: fixed; z-index: 2; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: #fff; font: 18px/1.3 system-ui, sans-serif; }
-  #reveal { min-height: 56px; padding: 0 32px; border: 1px solid #888; border-radius: 999px; background: #000; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  #reveal:active { background: #333; }
+  #reveal { min-height: 56px; padding: 0 32px; border: 1px solid #888; border-radius: 999px; background: #000; cursor: pointer; overflow: hidden; white-space: nowrap; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #fill { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+  #reveal span { position: relative; mix-blend-mode: difference; }
   #reveal:focus-visible { outline: 2px solid; outline-offset: 4px; }
   #answer { box-sizing: border-box; width: 100%; padding: 0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left)); outline: 0; text-align: center; overflow-wrap: anywhere; pointer-events: none; }
   #answer p { margin: 0; }
@@ -33,7 +34,7 @@
   <button id="toggle" aria-label="Chargement" disabled>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M8 5v14l11-7z"/></svg>
   </button>
-  <button id="reveal" hidden>Révéler</button>
+  <button id="reveal" hidden><i id="fill"></i><span>Maintenir pour révéler</span></button>
   <div id="answer" tabindex="-1" hidden>
     <p id="title"></p>
     <p id="artist"></p>
@@ -41,6 +42,7 @@
   </div>
 
 <script>
+const HOLD_MS = 2000;
 const ICONS = {
   play: "M8 5v14l11-7z",
   pause: "M6 5h4v14H6zM14 5h4v14h-4z",
@@ -103,15 +105,55 @@ toggle.addEventListener("click", () => {
 
 const fields = params.has("d") ? decodeAnswer(params.get("d")) : null;
 if (fields) {
-  reveal.hidden = false;
-  reveal.addEventListener("click", () => {
+  const hold = document.getElementById("fill").animate(
+    [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+    HOLD_MS,
+  );
+  hold.pause();
+
+  const press = () => {
+    hold.playbackRate = 1;
+    hold.play();
+  };
+  const release = () => {
+    if (hold.playState === "running") hold.playbackRate = -4;
+  };
+  const showAnswer = () => {
     ["title", "artist", "year"].forEach((id, i) => {
       document.getElementById(id).textContent = fields[i];
     });
     reveal.hidden = true;
     answer.hidden = false;
     answer.focus();
+  };
+
+  hold.onfinish = () => {
+    if (hold.playbackRate > 0) showAnswer();
+  };
+  reveal.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary && e.button === 0) press();
   });
+  for (const type of ["pointerup", "pointercancel", "pointerleave", "blur"]) {
+    reveal.addEventListener(type, release);
+  }
+  reveal.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  const isKey = (e) => e.key === " " || e.key === "Enter";
+  reveal.addEventListener("keydown", (e) => {
+    if (!isKey(e)) return;
+    e.preventDefault();
+    if (!e.repeat) press();
+  });
+  reveal.addEventListener("keyup", (e) => {
+    if (!isKey(e)) return;
+    e.preventDefault();
+    release();
+  });
+  // Un clic sans pointeur (detail 0) vient d'un lecteur d'écran, qui ne peut pas maintenir l'appui.
+  reveal.addEventListener("click", (e) => {
+    if (e.detail === 0) showAnswer();
+  });
+  reveal.hidden = false;
 }
 
 if (/^[\w-]{11}$/.test(videoId ?? "")) {

@@ -9,7 +9,7 @@ Un blind test musical : la page joue une vidéo YouTube sans montrer l'image, et
 | Paramètre | Obligatoire | Contenu |
 | --- | --- | --- |
 | `v` | oui | ID de la vidéo YouTube (11 caractères) |
-| `d` | non | Réponse encodée. Affiche un bouton « Révéler » |
+| `d` | non | Réponse encodée. Affiche un bouton à maintenir 2 secondes pour révéler la réponse |
 
 Exemple :
 https://paulintrognon.github.io/blindyear/?v=iXQUu5Dti4g&d=U3RhaXJ3YXkgdG8gSGVhdmVuCkxlZCBaZXBwZWxpbgoxOTcx
