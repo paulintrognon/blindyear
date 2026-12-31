@@ -15,6 +15,7 @@ Blind test à la Hitster pour l'EVG d'un ami. On scanne un QR code, la page joue
 
 - **C'est lui qui choisit les titres.** « Mets X », ou « ok pour X » en réponse à « laquelle je mets ? », vaut accord : chercher l'ID, tester, ajouter. Sinon, ne rien écrire dans le CSV.
 - **Quand il cherche des idées**, proposer 20 titres à la fois, de styles et d'années variés, sans s'enfermer dans des artistes précis ni dans une année. Il en retient certains, puis on propose 20 nouveaux titres, et ainsi de suite. Donner seulement titre, artiste et année, sans chercher d'ID. Ne pas reproposer un titre déjà proposé.
+- **S'il cite un artiste**, mettre le lot en pause et proposer des titres de cet artiste seulement, avec leur année, puis reprendre les lots.
 - **Équilibre par décennie, pas un titre par an.** On ne cherche par année qu'à la fin, pour combler les trous. Objectif indicatif pour 100 titres : avant 1950 : 5, 50s : 4, 60s : 10, 70s : 14, 80s : 18, 90s : 18, 2000s : 14, 2010s : 10, 2020s : 7.
 - **Goûts :** rock et metal, plus des tubes de tous styles. Connu en France, mais pas le choix le plus évident. Peu de rap.
 - **Titre pas chanté de façon évidente :** éviter les chansons dont le refrain ou les premiers mots donnent le titre, le défi devient trop simple. Préférer les instrumentaux et les titres absents des paroles ou à peine audibles.
