@@ -44,7 +44,7 @@ C'est le nom que l'utilisateur donne au jeu en direct avec Claude, un mode à pa
 
 - **Aucun spoil :** l'agent qui parle au joueur ne connaît pas les chansons. Des sous-agents les cherchent et les rangent dans une réserve (`/tmp/blindyear-direct/reserve.json`), et un script en tire une au hasard. Ne jamais afficher le contenu de la réserve à l'utilisateur : il joue aussi.
 - **Titres exclus :** le script lit `titres.csv` sur GitHub, pour ne pas jouer un titre de l'EVG. Il faut donc pousser le CSV après chaque changement.
-- **Styles :** rock, hard rock, chanson française, electro, pop, geek, titres drôles, un peu de rap. Pas de classique.
+- **Goûts :** les préparateurs s'inspirent de `titres.csv` sans reprendre ses titres, avec au plus 2 chansons sur 8 d'un artiste ou d'un univers de la liste. Le prompt ne cite aucun genre, à la demande de l'utilisateur. Les préparateurs se partagent les décennies.
 - **Il faut** un agent qui lance des scripts, utilise des sous-agents et accède à YouTube.
 - **Onglets :** chaque lien peut ouvrir un nouvel onglet. Une chanson qui démarre met en pause celles des autres onglets du même navigateur.
 - **Écran visible par tous :** ne pas ouvrir le détail des sous-agents pendant la partie, les titres y apparaissent.

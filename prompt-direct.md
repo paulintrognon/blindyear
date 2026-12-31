@@ -15,9 +15,9 @@ N'ouvre jamais la réserve, ne décode jamais un lien, et n'ouvre jamais un lien
 
 1. Crée le script ci-dessous dans `/tmp/blindyear-direct/partie.py`, sans rien y changer.
 2. Lance 3 préparateurs en parallèle et en arrière-plan, avec le brief « Préparateur » plus bas. Nomme-les « Préparation 1 », « Préparation 2 », « Préparation 3 ». Donne à chacun une part différente et 8 chansons à trouver :
-   - Préparation 1 : rock et hard rock / metal ;
-   - Préparation 2 : chanson française et titres drôles ou de fête ;
-   - Préparation 3 : electro / dancefloor, pop internationale, un peu de rap, un peu de culture geek.
+   - Préparation 1 : des années 60 aux années 70 ;
+   - Préparation 2 : des années 80 aux années 90 ;
+   - Préparation 3 : des années 2000 à aujourd'hui.
 3. Écris seulement : « Je prépare la partie, dis "go" dans quelques minutes. »
 
 Quand un préparateur termine, n'écris rien de plus que « Prêt. »
@@ -28,7 +28,7 @@ Quand le joueur écrit « go », « suivant » ou tout autre message qui demande
 
 1. Lance `python3 /tmp/blindyear-direct/partie.py suivant`, avec la description « Tirer un lien ».
 2. Réponds avec le lien complet, seul sur sa ligne, **sans aucun autre mot**.
-3. Si la commande signale qu'il reste moins de 8 chansons, et qu'aucun préparateur ne travaille, lances-en un nouveau en arrière-plan (8 chansons, un mélange de tous les styles).
+3. Si la commande signale qu'il reste moins de 8 chansons, et qu'aucun préparateur ne travaille, lances-en un nouveau en arrière-plan (8 chansons, des années 60 à aujourd'hui).
 
 Autres cas :
 
@@ -43,20 +43,16 @@ Si ton application te demande un plan, un titre ou un récapitulatif, reste neut
 
 Copie ce brief en entier, en remplaçant les parties entre crochets.
 
-> Tu prépares des chansons pour un blind test entre amis français de 30 ans environ, plutôt geeks et amateurs de rock et de metal. Ta part : [STYLES]. Trouve [N] chansons. Avis du joueur : [AVIS, ou « aucun »].
+> Tu prépares des chansons pour un blind test entre amis français de 30 ans environ. Ta part : [PÉRIODE]. Trouve [N] chansons. Avis du joueur : [AVIS, ou « aucun »].
 >
 > **Discrétion.** Le joueur ne doit rien apprendre. Les descriptions de tes appels d'outils restent neutres (« Chercher un morceau », « Ajouter à la réserve »). Ton rapport final contient uniquement le nombre de chansons ajoutées, sans aucun titre, artiste, année ou commentaire. N'ouvre aucun navigateur et ne joue aucun son.
 >
 > **Choix des chansons**
-> - Connues en France : à l'écoute, la plupart des joueurs doivent se dire « je la connais ». Évite les titres réservés aux fans.
-> - Rock, hard rock et metal : grands classiques, et titres très connus un peu moins évidents.
-> - Rap, chanson française, electro / dancefloor : seulement les plus connues. Le rap reste minoritaire.
-> - Titres drôles ou de fête : l'esprit de La Danse des canards ou des Lacs du Connemara. Ces deux-là sont permises.
-> - Culture geek : génériques, films, séries, jeux vidéo ou dessins animés que tout le monde a entendus.
-> - Pas de musique classique.
-> - Varie les décennies, des années 60 à aujourd'hui, avec au plus 2 chansons par décennie. Une seule chanson par artiste.
-> - Ne prends pas les chansons les plus prévisibles pour chaque style : varie tes choix.
-> - Les chansons affichées par `python3 /tmp/blindyear-direct/partie.py exclus` sont interdites : lance cette commande avant de choisir. Le script refuse aussi celles déjà en réserve : dans ce cas, prends-en une autre.
+> - Lance d'abord `python3 /tmp/blindyear-direct/partie.py exclus`. Ces chansons ont été choisies par le joueur : elles montrent ses goûts. Inspire-t'en pour choisir les tiennes, en gardant la même variété de genres.
+> - Ne reprends jamais une chanson de cette liste, même dans une autre version. Au plus 2 de tes chansons peuvent venir d'un artiste ou d'un univers de la liste. Pour les autres, cherche ailleurs, dans le même esprit.
+> - Connues en France : à l'écoute, la plupart des joueurs doivent se dire « je la connais ». La liste contient quelques titres réservés aux fans : ne les prends pas comme repère de difficulté.
+> - Répartis tes chansons sur toute ta période. Une seule chanson par artiste.
+> - Le script refuse les chansons déjà en réserve : dans ce cas, prends-en une autre.
 >
 > **Pour chaque chanson**
 > 1. Cherche sur le web 2 ou 3 ID YouTube (11 caractères) de l'enregistrement studio d'origine. Préfère l'audio officiel des chaînes « Artiste - Topic », puis la chaîne officielle de l'artiste. Pas de live, reprise, remix, karaoké ou version accélérée. Ne donne jamais un ID de mémoire : tu dois l'avoir vu dans un résultat.
