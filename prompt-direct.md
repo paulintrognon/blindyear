@@ -56,7 +56,7 @@ Copie ce brief en entier, en remplaçant les parties entre crochets.
 > - Pas de musique classique.
 > - Varie les décennies, des années 60 à aujourd'hui, avec au plus 2 chansons par décennie. Une seule chanson par artiste.
 > - Ne prends pas les chansons les plus prévisibles pour chaque style : varie tes choix.
-> - Les chansons de la liste `EXCLUS` de `/tmp/blindyear-direct/partie.py` sont interdites. Le script refuse aussi celles déjà en réserve : dans ce cas, prends-en une autre.
+> - Les chansons affichées par `python3 /tmp/blindyear-direct/partie.py exclus` sont interdites : lance cette commande avant de choisir. Le script refuse aussi celles déjà en réserve : dans ce cas, prends-en une autre.
 >
 > **Pour chaque chanson**
 > 1. Cherche sur le web 2 ou 3 ID YouTube (11 caractères) de l'enregistrement studio d'origine. Préfère l'audio officiel des chaînes « Artiste - Topic », puis la chaîne officielle de l'artiste. Pas de live, reprise, remix, karaoké ou version accélérée. Ne donne jamais un ID de mémoire : tu dois l'avoir vu dans un résultat.
@@ -76,8 +76,9 @@ Copie ce brief en entier, en remplaçant les parties entre crochets.
 
 ```python
 #!/usr/bin/env python3
-"""Réserve de chansons du blind test. Commandes : verifier ID..., ajouter (JSON sur stdin), suivant, reste."""
+"""Réserve de chansons du blind test. Commandes : exclus, verifier ID..., ajouter (JSON sur stdin), suivant, reste."""
 import base64
+import csv
 import fcntl
 import json
 import os
@@ -94,51 +95,9 @@ DOSSIER = os.environ.get("BLINDYEAR_DIR", os.path.dirname(os.path.abspath(__file
 RESERVE = os.path.join(DOSSIER, "reserve.json")
 STYLES = {"rock", "metal", "francais", "drole", "electro", "pop", "rap", "geek"}
 
-EXCLUS = """
-Stairway to Heaven
-I Don't Want to Set the World on Fire
-La Vie en rose
-Progenies of the Great Apocalypse
-Her Ghost in the Fog
-Chop Suey!
-Bring Me to Life
-Thunderstruck
-For Whom the Bell Tolls
-War?
-Jump Around
-Fear of the Dark
-Insane in the Brain
-Marly-Gomont
-Comme des connards
-Das Model
-Johnny B. Goode
-Les Démons de minuit
-Fous ta cagoule
-Duel of the Fates
-Misirlou
-Pokémon
-Tainted Love
-Marcia Baïla
-Genesis
-Levels
-What'd I Say
-Take a Chance on Me
-Enemy
-WHERE IS MY HUSBAND!
-APT.
-Harlem Shake
-Instant Crush
-Dance Macabre
-One
-Lean On
-Gimme Chocolate!!
-Silvera
-Kammthaar
-Moulaga
-Thème Pokémon
-Attrapez-les tous
-Pokémon Theme
-""".strip().splitlines()
+# Chansons déjà choisies, à ne pas jouer : le fichier local d'abord, sinon celui du repo.
+CSV_LOCAL = os.path.expanduser("~/perso/blindyear/titres.csv")
+CSV_GITHUB = "https://raw.githubusercontent.com/paulintrognon/blindyear/main/titres.csv"
 
 
 def cle(texte):
@@ -150,6 +109,18 @@ def lire_url(url):
     requete = urllib.request.Request(url, headers={"Referer": PAGE, "User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(requete, timeout=15) as reponse:
         return reponse.read().decode("utf-8", "replace")
+
+
+def exclus():
+    try:
+        with open(CSV_LOCAL, encoding="utf-8", newline="") as f:
+            texte = f.read()
+    except FileNotFoundError:
+        try:
+            texte = lire_url(CSV_GITHUB)
+        except (urllib.error.URLError, TimeoutError) as erreur:
+            sys.exit(f"ERREUR : titres.csv introuvable, ni en local ni sur GitHub ({erreur})")
+    return list(csv.DictReader(texte.splitlines()))
 
 
 def etat(video):
@@ -213,7 +184,8 @@ def ajouter():
     if etat(c["id"])[0] != "OK":
         sys.exit("REFUSE : vidéo non jouable, essaie un autre ID")
     chansons = charger()
-    if cle(c["titre"]) in {cle(t) for t in EXCLUS} | {cle(x["titre"]) for x in chansons}:
+    interdits = {cle(re.sub(r" \(.*\)$", "", x["titre"])) for x in exclus()}
+    if cle(c["titre"]) in interdits | {cle(x["titre"]) for x in chansons}:
         sys.exit("REFUSE : chanson déjà prise, choisis-en une autre")
     if cle(c["artiste"]) in {cle(x["artiste"]) for x in chansons}:
         sys.exit("REFUSE : artiste déjà pris, choisis-en un autre")
@@ -243,6 +215,9 @@ def suivant():
 commande = sys.argv[1] if len(sys.argv) > 1 else ""
 if commande == "verifier" and len(sys.argv) > 2:
     verifier(sys.argv[2:])
+elif commande == "exclus":
+    for x in exclus():
+        print(x["titre"], x["artiste"], sep=" | ")
 elif commande in ("ajouter", "suivant", "reste"):
     os.makedirs(DOSSIER, exist_ok=True)
     with open(os.path.join(DOSSIER, "verrou"), "w") as verrou:
